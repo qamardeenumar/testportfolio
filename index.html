@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qamardeen Umar Oyewole — Designer and Building Technologist</title>
+<meta name="description" content="Portfolio of Qamardeen Umar Oyewole: UI/UX designer, final-year Building Technology student, with on-site construction and architectural and structural drawing experience.">
+<meta name="theme-color" content="#F5F2EC">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Qamardeen Umar Oyewole — Designer and Building Technologist">
+<meta property="og:description" content="UI/UX design, architectural and structural drawings, and on-site construction experience. Final-year Building Technology student in Lagos, Nigeria.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<script>
+  // Set the theme before first paint so the page never flashes the wrong colors.
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem('theme'); } catch (e) {}
+    var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+  })();
+</script>
+<style>
+  :root {
+    --bg: #F5F2EC;
+    --surface: #FFFFFF;
+    --ink: #14161A;
+    --muted: #5C6068;
+    --line: #DAD6CC;
+    --sand: #EDE8DB;
+    --chip: #F5F2EC;
+    --accent: #FF5A1F;
+    --accent-text: #B93A0A;
+    --blue: #2F5BFF;
+    --deep: #14161A;
+    --deep-ink: #F5F2EC;
+    --deep-muted: #B8BAC0;
+    --deep-line: #33363D;
+    --radius: 24px;
+    --radius-sm: 12px;
+    --wrap: 1200px;
+    --gutter: clamp(20px, 5vw, 64px);
+    color-scheme: light;
+  }
+  [data-theme="dark"] {
+    --bg: #111315;
+    --surface: #1A1D20;
+    --ink: #F2EFE8;
+    --muted: #A0A7AE;
+    --line: #2B3035;
+    --sand: #1A1D20;
+    --chip: #24282C;
+    --accent: #FF6B35;
+    --accent-text: #FF8F63;
+    --blue: #8AA5FF;
+    --deep: #0A0B0C;
+    --deep-ink: #F2EFE8;
+    --deep-muted: #A0A7AE;
+    --deep-line: #2B3035;
+    color-scheme: dark;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 17px/1.6 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color .25s ease, color .25s ease;
+  }
+  img { display: block; max-width: 100%; }
+  [hidden] { display: none !important; }
+  a { color: inherit; }
+  h1, h2, h3, h4 { font-family: 'Space Grotesk', 'Inter', sans-serif; line-height: 1.08; margin: 0; letter-spacing: -0.02em; }
+  p { margin: 0; }
+  ul { margin: 0; padding: 0; list-style: none; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+  .skip { position: absolute; left: 12px; top: -60px; background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 8px; z-index: 100; text-decoration: none; }
+  .skip:focus { top: 12px; }
+
+  .wrap { width: 100%; max-width: calc(var(--wrap) + var(--gutter) * 2); margin: 0 auto; padding-inline: var(--gutter); }
+  .section { padding-block: clamp(72px, 10vw, 128px); }
+  .section-head { display: grid; gap: 14px; margin-bottom: clamp(36px, 5vw, 64px); max-width: 760px; }
+  .section-head h2 { font-size: clamp(2rem, 4.6vw, 3.4rem); font-weight: 700; }
+  .section-head p { color: var(--muted); max-width: 56ch; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 15px 26px; border-radius: 999px; border: 1.5px solid transparent;
+    font-weight: 600; font-size: 15px; text-decoration: none; line-height: 1.2;
+    transition: transform .15s ease, background-color .2s ease, border-color .2s ease;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary { background: var(--accent); color: #14161A; }
+  .btn-primary:hover { background: color-mix(in srgb, var(--accent) 88%, white); }
+  .btn-outline { border-color: var(--ink); color: var(--ink); background: transparent; }
+  .btn-outline:hover { background: var(--ink); color: var(--bg); }
+  .btn-dark { background: var(--ink); color: var(--bg); padding: 12px 22px; }
+  .btn-dark:hover { opacity: .88; }
+
+  /* Header */
+  .site-header { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+  .nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 76px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 19px; letter-spacing: -0.01em; }
+  .brand-mark { width: 42px; height: 42px; border-radius: 11px; background: var(--accent); color: #14161A; display: grid; place-items: center; font-size: 17px; }
+  .nav-links { display: flex; gap: 36px; }
+  .nav-links a { text-decoration: none; font-weight: 500; font-size: 15px; color: var(--muted); padding: 8px 0; border-bottom: 2px solid transparent; transition: color .2s, border-color .2s; }
+  .nav-links a:hover, .nav-links a[aria-current="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+  .nav-actions { display: flex; align-items: center; gap: 12px; }
+  .icon-btn { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--line); background: transparent; display: grid; place-items: center; transition: border-color .2s, background-color .2s; }
+  .icon-btn:hover { border-color: var(--ink); }
+  .icon-btn svg { width: 20px; height: 20px; }
+  .theme-toggle .moon { display: none; }
+  [data-theme="dark"] .theme-toggle .sun { display: none; }
+  [data-theme="dark"] .theme-toggle .moon { display: block; }
+  .menu-btn { display: none; }
+
+  /* Hero */
+  .hero { padding-block: clamp(40px, 7vw, 88px) clamp(56px, 8vw, 104px); }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: clamp(40px, 6vw, 80px); align-items: center; }
+  .status { display: inline-flex; align-items: center; gap: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; font-size: 14px; font-weight: 500; }
+  .status i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+  .hero h1 { font-size: clamp(2.8rem, 7.4vw, 5.4rem); font-weight: 700; letter-spacing: -0.035em; line-height: 1.02; margin-top: 28px; }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero-intro { margin-top: 28px; font-size: clamp(1.05rem, 1.6vw, 1.2rem); color: var(--muted); max-width: 52ch; }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
+
+  .blueprint {
+    position: relative; aspect-ratio: 440 / 560; border-radius: 32px; overflow: hidden;
+    background-color: var(--sand);
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 40px 40px;
+    border: 1px solid var(--line);
+  }
+  .blueprint .disc { position: absolute; width: 50%; aspect-ratio: 1; border-radius: 50%; background: var(--accent); right: -6%; bottom: -3%; }
+  .portrait { position: absolute; left: 14%; top: 12.5%; width: 64%; height: 64%; border-radius: 24px; overflow: hidden; background: var(--deep); display: grid; place-items: center; box-shadow: 0 1px 0 rgba(255,255,255,.04) inset; }
+  .portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+  .slot-label { color: var(--deep-muted); font-size: 13px; font-weight: 500; text-align: center; padding: 16px; }
+  .chip { position: absolute; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+  .chip-1 { top: 6.5%; right: 6%; }
+  .chip-2 { left: 6%; top: 66%; }
+  .chip-3 { right: 9%; bottom: 7%; background: var(--deep); color: var(--deep-ink); border-color: var(--deep); }
+  .has-img .slot-label { display: none; }
+
+  /* Stats */
+  .stats { background: var(--deep); color: var(--deep-ink); }
+  .stats ul { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .stats li { padding: 48px 32px; border-left: 1px solid var(--deep-line); }
+  .stats li:first-child { border-left: 0; padding-left: 0; }
+  .stats b { display: block; font-family: 'Space Grotesk', sans-serif; font-size: clamp(2.6rem, 5vw, 4rem); line-height: 1; letter-spacing: -0.03em; }
+  .stats span { display: block; margin-top: 10px; color: var(--deep-muted); font-size: 15px; max-width: 22ch; }
+
+  /* Work */
+  .work-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; display: flex; flex-direction: column; gap: 20px; text-align: left; width: 100%; }
+  .thumb { position: relative; aspect-ratio: 4 / 3; border-radius: 16px; overflow: hidden; background: var(--sand); display: grid; place-items: center; }
+  .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .thumb .slot-label { color: var(--muted); }
+  .card-body { padding: 0 8px 8px; display: grid; gap: 12px; flex: 1; align-content: start; }
+  .tag { justify-self: start; background: var(--chip); border-radius: 999px; padding: 5px 12px; font-size: 13px; font-weight: 500; color: var(--muted); }
+  .card h3 { font-size: 1.55rem; font-weight: 700; }
+  .card-body p { color: var(--muted); font-size: 15.5px; }
+  .card-link { margin-top: 6px; font-weight: 600; font-size: 15px; color: var(--accent-text); background: none; border: 0; padding: 0; justify-self: start; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
+  .card:hover .card-link { text-decoration-thickness: 3px; }
+  .thumb.fit { background: #fff; }
+  .thumb.fit img { object-fit: contain; }
+  .card.featured { grid-column: 1 / -1; flex-direction: row; align-items: stretch; gap: clamp(24px, 4vw, 48px); padding: 20px; }
+  .card.featured .thumb { flex: 1.2; aspect-ratio: auto; min-height: 360px; }
+  .card.featured .card-body { flex: 1; align-content: center; padding: 12px 16px 12px 0; gap: 16px; }
+  .card.featured h3 { font-size: clamp(1.8rem, 3vw, 2.4rem); }
+  .card.featured .card-body p { font-size: 17px; max-width: 46ch; }
+  .card.featured.reverse { flex-direction: row-reverse; }
+  .card.featured.reverse .card-body { padding: 12px 0 12px 16px; }
+  .card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 6px; }
+  .card-actions .card-link { margin-top: 0; }
+  .btn-sm { padding: 10px 18px; font-size: 14px; }
+  .note { margin-top: 28px; font-size: 14px; color: var(--muted); }
+
+  /* Skills */
+  .skills { background: var(--sand); }
+  [data-theme="dark"] .skills { background: transparent; border-block: 1px solid var(--line); }
+  .skill-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: stretch; }
+  .skill-card { background: var(--surface); border-radius: var(--radius); padding: 32px; display: grid; gap: 22px; align-content: start; border: 1px solid transparent; }
+  [data-theme="dark"] .skill-card { border-color: var(--line); }
+  .skill-card header { display: flex; align-items: center; gap: 16px; }
+  .badge { width: 46px; height: 46px; border-radius: 12px; flex: none; display: grid; place-items: center; }
+  .badge svg { width: 24px; height: 24px; }
+  .skill-card h3 { font-size: 1.45rem; font-weight: 700; line-height: 1.15; }
+  .skill-card h4 { font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 600; letter-spacing: 0; color: var(--muted); margin-bottom: 10px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tags li { padding: 7px 12px; border-radius: 8px; font-size: 13.5px; font-weight: 500; background: var(--chip); }
+  .tags.tools li { background: transparent; border: 1.5px solid currentColor; font-weight: 600; }
+  .c-build { --c: var(--accent-text); } .c-build .badge { background: var(--accent); color: #14161A; }
+  .c-draw { --c: var(--blue); } .c-draw .badge { background: var(--blue); color: #fff; }
+  [data-theme="dark"] .c-draw .badge { color: #0A0B0C; }
+  .c-design { --c: var(--ink); } .c-design .badge { background: var(--ink); color: var(--bg); }
+  .tools { color: var(--c); }
+
+  /* Experience */
+  .timeline > li { display: grid; grid-template-columns: 300px 1fr; gap: 48px; padding-block: 40px; border-top: 1px solid var(--line); }
+  .timeline > li:last-child { border-bottom: 1px solid var(--line); }
+  .when strong { display: block; font-size: 15px; font-weight: 600; }
+  .when span { color: var(--muted); font-size: 15px; }
+  .role h3 { font-size: clamp(1.5rem, 2.6vw, 1.9rem); font-weight: 700; }
+  .role .org { color: var(--muted); font-weight: 500; margin-top: 6px; }
+  .role ul { margin-top: 20px; display: grid; gap: 12px; max-width: 70ch; }
+  .role li { position: relative; padding-left: 22px; }
+  .role li::before { content: ""; position: absolute; left: 0; top: .7em; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+
+  /* About */
+  .about { background: var(--sand); }
+  [data-theme="dark"] .about { background: transparent; border-top: 1px solid var(--line); }
+  .about-grid { display: grid; grid-template-columns: minmax(0, 520px) 1fr; gap: clamp(40px, 6vw, 80px); align-items: start; }
+  .about h2 { font-size: clamp(2rem, 4vw, 2.9rem); font-weight: 700; }
+  .about-copy { display: grid; gap: 24px; }
+  .about-copy p { color: var(--muted); font-size: 1.1rem; }
+  .traits { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .trait { background: var(--surface); border-radius: 20px; padding: 28px; min-height: 150px; display: flex; align-items: flex-end; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.45rem; line-height: 1.15; letter-spacing: -0.015em; border: 1px solid transparent; position: relative; }
+  [data-theme="dark"] .trait { border-color: var(--line); }
+  .trait::before { content: ""; position: absolute; top: 24px; left: 28px; width: 28px; height: 4px; border-radius: 2px; background: var(--accent); }
+
+  /* Contact */
+  .contact { background: var(--deep); color: var(--deep-ink); padding-block: clamp(80px, 11vw, 144px) 40px; }
+  .contact h2 { font-size: clamp(3rem, 9vw, 7.5rem); font-weight: 700; letter-spacing: -0.04em; line-height: .98; max-width: 12ch; }
+  .contact h2 em { font-style: normal; color: var(--accent); }
+  .contact-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 48px; }
+  .contact .btn-outline { border-color: var(--deep-muted); color: var(--deep-ink); }
+  .contact .btn-outline:hover { background: var(--deep-ink); color: var(--deep); border-color: var(--deep-ink); }
+  .where { color: var(--deep-muted); margin-left: 8px; }
+  .site-foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: clamp(64px, 9vw, 112px); padding-top: 28px; border-top: 1px solid var(--deep-line); color: var(--deep-muted); font-size: 14px; }
+  .toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px); background: var(--ink); color: var(--bg); padding: 12px 20px; border-radius: 999px; font-weight: 600; font-size: 14px; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 80; }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* Certificates */
+  .cert { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
+  .cert-img { display: block; background: #fff; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+  .cert-img img { width: 100%; height: auto; }
+  .cert-copy { display: grid; gap: 18px; justify-items: start; }
+  .cert-copy h3 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 700; }
+  .cert-copy .org { color: var(--muted); font-weight: 500; }
+  .cert-copy p:not(.org) { max-width: 52ch; }
+  .cert-facts { display: grid; gap: 14px; margin: 0; padding: 18px 0; border-block: 1px solid var(--line); width: 100%; }
+  .cert-facts dt { font-size: 14px; font-weight: 600; color: var(--muted); }
+  .cert-facts dd { margin: 2px 0 0; font-weight: 500; overflow-wrap: anywhere; }
+
+  /* Case-study dialog */
+  dialog { width: min(920px, calc(100% - 32px)); max-height: calc(100% - 48px); border: 1px solid var(--line); border-radius: 28px; padding: 0; background: var(--surface); color: var(--ink); overflow: auto; }
+  dialog::backdrop { background: rgba(10, 11, 12, .6); }
+  dialog[open] { animation: pop .22s ease; }
+  @keyframes pop { from { opacity: 0; transform: translateY(12px) scale(.98); } to { opacity: 1; transform: none; } }
+  .dlg-body { padding: clamp(20px, 4vw, 36px); display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .dlg-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .dlg-gallery { display: grid; gap: 12px; }
+  .dlg-gallery figure { margin: 0; display: grid; gap: 8px; }
+  .dlg-gallery figcaption { font-size: 14px; color: var(--muted); font-weight: 500; }
+  .dlg-gallery .thumb { aspect-ratio: 16 / 10; }
+  .dlg-gallery.phones { display: flex; overflow-x: auto; gap: 16px; padding-bottom: 12px; scroll-snap-type: x mandatory; }
+  .dlg-gallery.phones figure { flex: 0 0 min(230px, 62%); scroll-snap-align: start; }
+  .dlg-gallery.phones .thumb { aspect-ratio: 780 / 1688; background: transparent; border-radius: 0; }
+  .dlg-gallery.phones .thumb img { object-fit: contain; }
+  .dlg-gallery.photos { display: flex; align-items: flex-start; overflow-x: auto; gap: 16px; padding-bottom: 12px; scroll-snap-type: x mandatory; }
+  .dlg-gallery.photos figure { flex: 0 0 min(300px, 72%); scroll-snap-align: start; }
+  .dlg-gallery.photos .thumb { aspect-ratio: 3 / 4; }
+  .dlg-gallery.photos figure.wide { flex-basis: min(440px, 86%); }
+  .dlg-gallery.photos figure.wide .thumb { aspect-ratio: 4 / 3; }
+  .dlg-galleries { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .dlg-galleries > div { min-width: 0; }
+  .dlg-group-title { font-family: 'Inter', sans-serif; font-size: 14px; letter-spacing: 0; color: var(--muted); font-weight: 600; margin: 0 0 10px; }
+  .dlg-gallery.web { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+  .dlg-gallery.web .thumb { aspect-ratio: auto; display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+  .dlg-gallery.web .thumb img { position: static; width: 100%; height: auto; object-fit: initial; }
+  .dlg-sections { display: grid; gap: 18px; }
+  .dlg-sections h4 { font-family: 'Inter', sans-serif; font-size: 14px; letter-spacing: 0; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
+  .dlg-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .dlg-body h3 { font-size: clamp(1.7rem, 3.4vw, 2.3rem); font-weight: 700; }
+  .dlg-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px; padding-top: 6px; }
+  .dlg-facts h4 { font-family: 'Inter', sans-serif; font-size: 14px; letter-spacing: 0; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
+
+  @media (max-width: 960px) {
+    .hero-grid, .about-grid { grid-template-columns: 1fr; }
+    .blueprint { max-width: 440px; margin-inline: auto; width: 100%; }
+    .work-grid, .skill-grid { grid-template-columns: 1fr; }
+    .dlg-gallery.web { grid-template-columns: 1fr; }
+    .card.featured, .card.featured.reverse { flex-direction: column; padding: 16px; }
+    .card.featured .thumb { aspect-ratio: 4 / 3; min-height: 0; flex: none; }
+    .card.featured .card-body, .card.featured.reverse .card-body { padding: 0 8px 8px; }
+    .cert { grid-template-columns: 1fr; }
+    .stats ul { grid-template-columns: 1fr 1fr; }
+    .stats li:nth-child(odd) { border-left: 0; padding-left: 0; }
+    .stats li { padding: 32px 20px; }
+    .timeline > li { grid-template-columns: 1fr; gap: 16px; }
+    .menu-btn { display: grid; }
+    .nav-links { position: absolute; left: 0; right: 0; top: 76px; flex-direction: column; gap: 0; background: var(--bg); border-bottom: 1px solid var(--line); padding: 8px var(--gutter) 20px; display: none; }
+    .nav-links.open { display: flex; }
+    .nav-links a { padding: 16px 0; font-size: 17px; border-bottom: 1px solid var(--line); }
+    .nav-cta { display: none; }
+  }
+  @media (max-width: 520px) {
+    .brand { font-size: 16px; gap: 10px; white-space: nowrap; }
+    .brand-mark { width: 38px; height: 38px; font-size: 15px; }
+    .nav-actions { gap: 8px; }
+    .traits { grid-template-columns: 1fr; }
+    .hero-cta .btn { width: 100%; }
+    .contact-actions .btn { width: 100%; }
+    .where { margin-left: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Qamardeen Umar, home">
+      <span class="brand-mark" aria-hidden="true">QU</span>
+      <span>Qamardeen Umar</span>
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#work">Work</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#certificates">Certificates</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+      </button>
+      <a class="btn btn-dark nav-cta" href="#contact">Let’s talk</a>
+      <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="status"><i aria-hidden="true"></i>Open to remote collaboration</p>
+        <h1>Designer who understands how things <em>get built.</em></h1>
+        <p class="hero-intro">Final-year Building Technology student at Abiola Ajimobi Technical University, with two years of on-site construction experience and a second skill set in UI/UX design and architectural and structural drawing.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#work">View selected work</a>
+          <a class="btn btn-outline" href="Qamardeen_Umar_Oyewole_Resume.docx" download>Download résumé</a>
+        </div>
+      </div>
+
+      <div class="blueprint" aria-label="Portrait of Qamardeen">
+        <div class="disc" aria-hidden="true"></div>
+        <!-- PORTRAIT: save your photo as images/portrait.jpg -->
+        <div class="portrait" data-img-slot>
+          <img src="images/portrait.jpg" alt="Qamardeen Umar Oyewole" loading="eager">
+          <span class="slot-label">Your portrait goes here<br>images/portrait.jpg</span>
+        </div>
+        <span class="chip chip-1">UI/UX · Figma</span>
+        <span class="chip chip-2">Revit · AutoCAD</span>
+        <span class="chip chip-3">Prota Structure</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats" aria-label="At a glance">
+    <div class="wrap">
+      <ul>
+        <li><b>10+</b><span>Websites and web app interfaces</span></li>
+        <li><b>2 yrs</b><span>On-site building construction</span></li>
+        <li><b>3</b><span>Disciplines: build, draw, design</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="work">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Work across design and construction</h2>
+        <p>A selection of projects. Open one to see the drawings or designs, what I did and the tools I used.</p>
+      </div>
+      <div class="work-grid" id="work-grid"></div>
+    </div>
+  </section>
+
+  <section class="section skills" id="skills">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Three skill sets, one detail-oriented approach</h2>
+      </div>
+      <div class="skill-grid">
+        <article class="skill-card c-build">
+          <header>
+            <span class="badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg></span>
+            <h3>Construction &amp; Operations</h3>
+          </header>
+          <div><h4>Core skills</h4>
+            <ul class="tags"><li>Building Construction</li><li>On-Site Project Support</li><li>Planning &amp; Scheduling</li><li>Quantity Take-off</li><li>Quality Control</li><li>Record Keeping</li></ul></div>
+          <div><h4>Tools</h4>
+            <ul class="tags tools"><li>MS Project</li><li>Orion</li></ul></div>
+        </article>
+        <article class="skill-card c-draw">
+          <header>
+            <span class="badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg></span>
+            <h3>Architectural &amp; Structural Drawings</h3>
+          </header>
+          <div><h4>Core skills</h4>
+            <ul class="tags"><li>Architectural Drawings</li><li>Structural Drawings</li><li>Floor Plans</li><li>Elevations and Sections</li><li>Door, Window and Wall Schedules</li></ul></div>
+          <div><h4>Tools</h4>
+            <ul class="tags tools"><li>AutoCAD</li><li>Revit</li><li>Prota Structure</li></ul></div>
+        </article>
+        <article class="skill-card c-design">
+          <header>
+            <span class="badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7-4-4-7 7-1 5 5-1zM15 8l-3-3 2-2 4 4-2 2"/></svg></span>
+            <h3>Design</h3>
+          </header>
+          <div><h4>Core skills</h4>
+            <ul class="tags"><li>UI/UX Design</li><li>Wireframing</li><li>High-Fidelity Prototyping</li><li>Vector Illustration</li><li>Visual Branding</li><li>Presentation Design</li></ul></div>
+          <div><h4>Tools</h4>
+            <ul class="tags tools"><li>Figma</li><li>Framer</li><li>Illustrator</li><li>Photoshop</li><li>Canva</li><li>Adobe XD</li></ul></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="experience">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>On-site discipline, client-ready design</h2>
+      </div>
+      <ul class="timeline">
+        <li>
+          <div class="when"><strong>Ongoing</strong><span>Lagos, Nigeria</span></div>
+          <div class="role">
+            <h3>Freelance Designer</h3>
+            <p class="org">Self-Employed</p>
+            <ul>
+              <li>Designed and built 10+ websites and web app interfaces, handling UI/UX and front-end delivery where needed.</li>
+              <li>Managed client briefs, concept pitches, and revisions independently.</li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <div class="when"><strong>2 years on-site</strong><span>Nigeria</span></div>
+          <div class="role">
+            <h3>Construction Site Assistant / Industrial Training</h3>
+            <p class="org">Building Construction Site Experience</p>
+            <ul>
+              <li>Supported day-to-day building construction activities on site, including setting out, material handling and workmanship supervision.</li>
+              <li>Assisted in interpreting drawings and ensuring work was executed to specification and quality standards.</li>
+              <li>Maintained site records and coordinated with site engineers, artisans and suppliers to keep work on schedule.</li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <div class="when"><strong>Final year, expected 2027</strong><span>Faculty of Environmental Sciences and Management</span></div>
+          <div class="role">
+            <h3>B.Sc. Building Technology</h3>
+            <p class="org">Abiola Ajimobi Technical University</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section certs" id="certificates">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Certificates</h2>
+      </div>
+      <article class="cert">
+        <a class="cert-img" href="Certificate_Decision_Making_Masterclass.pdf" target="_blank" rel="noopener" aria-label="Open the certificate as a PDF">
+          <img src="images/certificate-decision-making.jpg" alt="Certificate of Completion awarded to Qamardeen Umar Oyewole for The Decision-Making Masterclass" loading="lazy">
+        </a>
+        <div class="cert-copy">
+          <h3>The Decision-Making Masterclass</h3>
+          <p class="org">TETFund Soft Skills Programme, delivered by MindSpark Solutions Limited</p>
+          <p>Completed all nine modules and assessments of this personal and professional development course, certified by The CPD Certification Service (UK).</p>
+          <dl class="cert-facts">
+            <div><dt>Awarded</dt><dd>24 December 2026</dd></div>
+            <div><dt>Certificate ID</dt><dd>cmy1xc8k003e15kt04a443ty3</dd></div>
+          </dl>
+          <a class="btn btn-outline" href="Certificate_Decision_Making_Masterclass.pdf" download>Download certificate (PDF)</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section about" id="about">
+    <div class="wrap about-grid">
+      <div class="about-copy">
+        <h2>Attention to detail, from the site to the screen.</h2>
+        <p>Two years of on-site experience in building construction, plus a strong secondary strength in design and architectural and structural drawing. Known for independent task execution and reliable remote collaboration.</p>
+      </div>
+      <ul class="traits">
+        <li class="trait">Attention to Detail</li>
+        <li class="trait">Independent Task Execution</li>
+        <li class="trait">Time Management</li>
+        <li class="trait">Remote Collaboration</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <h2>Let’s build something <em>together.</em></h2>
+    <div class="contact-actions">
+      <a class="btn btn-primary" href="mailto:qamardeenumar@gmail.com">qamardeenumar@gmail.com</a>
+      <a class="btn btn-outline" href="https://wa.me/2349169260534" target="_blank" rel="noopener" aria-label="Chat with Qamardeen on WhatsApp, 0916 926 0534 (opens in a new tab)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.7-4.2A8.5 8.5 0 1 1 20.5 11.5z"/><path d="M9 8.8c.3 2.7 2.5 5 5.4 5.6l1.1-1.3-2-1-.8.7a4.5 4.5 0 0 1-2-2l.7-.8-1-2z"/></svg>
+        WhatsApp 0916 926 0534
+      </a>
+      <button class="btn btn-outline" type="button" id="copy-email">Copy email</button>
+      <a class="btn btn-outline" href="Qamardeen_Umar_Oyewole_Resume.docx" download>Download résumé</a>
+      <span class="where">Lagos, Nigeria</span>
+    </div>
+    <div class="site-foot">
+      <span>© <span id="year">2026</span> Qamardeen Umar Oyewole</span>
+      <span>Built from my Figma design</span>
+    </div>
+  </div>
+</footer>
+
+<dialog id="case" aria-labelledby="case-title">
+  <div class="dlg-body">
+    <div class="dlg-top">
+      <span class="tag" id="case-tag"></span>
+      <button class="icon-btn" type="button" id="case-close" aria-label="Close project">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="dlg-gallery" id="case-gallery"></div>
+    <h3 id="case-title"></h3>
+    <p id="case-summary" style="color:var(--muted)"></p>
+    <div class="dlg-sections" id="case-sections"></div>
+    <div class="dlg-facts" id="case-facts"></div>
+    <div class="dlg-actions">
+      <a class="btn btn-primary" id="case-live" href="#" target="_blank" rel="noopener" hidden></a>
+      <a class="btn btn-outline" id="case-dl" href="#" download hidden></a>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ------------------------------------------------------------------
+   YOUR WORK — edit this list.
+   • Save images in the "images" folder (e.g. images/work-1.jpg).
+   • "image" is the card thumbnail. "gallery" are the larger images shown
+     when a visitor opens the project. Leave either empty to show a placeholder.
+   • "facts" appear under the summary in the project pop-up.
+------------------------------------------------------------------- */
+var PROJECTS = [
+  {
+    featured: true,
+    fit: true,
+    tag: 'Architectural design',
+    title: 'Architectural drawings for The Gospel Faith Mission',
+    summary: 'A complete 11-sheet drawing set for a single-storey building: roof plan, floor plan, four elevations, two sections, and door, window and wall schedules.',
+    image: 'images/gfm-cover.jpg',
+    gallery: [
+      { src: 'images/gfm-01-roof-plan.jpg', caption: 'Roof plan' },
+      { src: 'images/gfm-02-floor-plan.jpg', caption: 'Floor plan' },
+      { src: 'images/gfm-03-front-elevation.jpg', caption: 'Front elevation' },
+      { src: 'images/gfm-04-rear-elevation.jpg', caption: 'Rear elevation' },
+      { src: 'images/gfm-05-side-elevation-1.jpg', caption: 'Side elevation' },
+      { src: 'images/gfm-06-side-elevation-2.jpg', caption: 'Side elevation' },
+      { src: 'images/gfm-07-section-xx.jpg', caption: 'Section X-X' },
+      { src: 'images/gfm-08-section-yy.jpg', caption: 'Section Y-Y' },
+      { src: 'images/gfm-09-door-schedule.jpg', caption: 'Door schedule' },
+      { src: 'images/gfm-10-window-schedule.jpg', caption: 'Window schedule' },
+      { src: 'images/gfm-11-wall-schedule.jpg', caption: 'Wall schedule' }
+    ],
+    facts: [
+      { label: 'Role', value: 'CAD and architectural design' },
+      { label: 'Tools', value: 'AutoCAD and Revit' },
+      { label: 'Scale', value: '1:100' },
+      { label: 'Location', value: 'The Gospel Faith Mission, Alabata Assembly Rhema Arena' },
+      { label: 'Date', value: 'December 2026' },
+      { label: 'Checked by', value: 'Mr. Ipadeola P.O.' }
+    ],
+    story: 'Drawn as an 11-sheet set at 1:100: roof plan, floor plan, front, rear and two side elevations, sections X-X and Y-Y, plus schedules for 13 doors, 9 windows and the 225 mm block walls.',
+    download: { label: 'Download the full drawing set (PDF)', href: 'Gospel_Faith_Mission_Architectural_Design.pdf' }
+  },
+  {
+    fit: true,
+    thumbBg: '#23282E',
+    tag: 'Revit modelling',
+    title: 'Revit models: 3D views and floor plan',
+    summary: 'Building models made in Revit 2024: 3D views of a single-storey and a two-storey building, and a Level 1 floor plan.',
+    image: 'images/cover-revit.jpg',
+    gallery: [
+      { src: 'images/revit-1-3d-single-storey.jpg', caption: 'Revit 3D view: single-storey building with a hip roof' },
+      { src: 'images/revit-2-3d-two-storey.jpg', caption: 'Revit 3D view: two-storey building with balconies' },
+      { src: 'images/revit-3-floor-plan-level-1.jpg', caption: 'Revit floor plan: Level 1 of the two-storey building' }
+    ],
+    facts: [
+      { label: 'Role', value: 'Modelling and drawing' },
+      { label: 'Tools', value: 'Revit 2024' },
+      { label: 'Views', value: '3D views and floor plan' }
+    ],
+    story: 'Two buildings modelled in Revit 2024: a single-storey house with a hip roof, and a two-storey house with balconies, plus the Level 1 floor plan of the two-storey model.'
+  },
+  {
+    fit: true,
+    thumbBg: '#23282E',
+    tag: 'AutoCAD drafting',
+    title: 'AutoCAD: ground floor plan',
+    summary: 'A dimensioned ground floor plan drawn in AutoCAD, with grid lines, room names and areas, and furniture layout.',
+    image: 'images/cover-autocad.jpg',
+    gallery: [
+      { src: 'images/autocad-ground-floor-plan.jpg', caption: 'Ground floor plan in AutoCAD' }
+    ],
+    facts: [
+      { label: 'Role', value: 'Drafting' },
+      { label: 'Tools', value: 'AutoCAD 2027' },
+      { label: 'Drawing', value: 'Ground floor plan' }
+    ],
+    story: 'A ground floor plan drawn in AutoCAD, with grid lines A to E and 1 to 5, overall dimensions, labelled rooms with areas, and the furniture layout.'
+  },
+  {
+    fit: true,
+    thumbBg: '#23282E',
+    tag: 'Structural detailing',
+    title: 'First floor slab detail',
+    summary: 'A first floor slab detail with reinforcement bar callouts and a section, shown in AutoCAD.',
+    image: 'images/cover-structure.jpg',
+    gallery: [
+      { src: 'images/structure-first-floor-slab-detail.jpg', caption: 'First floor slab detail' }
+    ],
+    facts: [
+      { label: 'Role', value: 'Structural drawing' },
+      { label: 'Tools', value: 'Prota Structure and AutoCAD' },
+      { label: 'Drawing', value: 'First floor slab detail' }
+    ],
+    story: 'A first floor slab detail showing the reinforcement bar callouts along the grid lines, with a section through the slab.'
+  },
+  {
+    featured: true,
+    reverse: true,
+    photos: true,
+    tag: 'On site',
+    title: 'On site: building construction',
+    summary: 'Photos from two years on site, including foundation work, blockwork, column reinforcement, slab formwork and concrete mixing.',
+    image: 'images/cover-onsite.jpg',
+    gallery: [
+      { src: 'images/onsite-4-foundation-reinforcement.jpg', caption: 'Reinforcement for the raft foundation', wide: true },
+      { src: 'images/onsite-5-foundation-walls.jpg', caption: 'The raft foundation after casting', wide: true },
+      { src: 'images/onsite-1.jpg', caption: 'Construction Site Assistant / Industrial Training' },
+      { src: 'images/onsite-2.jpg', caption: 'Construction Site Assistant / Industrial Training' },
+      { src: 'images/onsite-3.jpg', caption: 'Construction Site Assistant / Industrial Training' }
+    ],
+    facts: [
+      { label: 'Role', value: 'Construction Site Assistant / Industrial Training' },
+      { label: 'Experience', value: '2 years on site' }
+    ],
+    story: 'Two years of building construction on site, supporting day-to-day work including foundations, blockwork, reinforcement, formwork and concrete work.'
+  },
+  {
+    featured: true,
+    phones: true,
+    fit: true,
+    thumbBg: '#E2EEE7',
+    tag: 'UI/UX concept project',
+    title: 'FixMate: Artisan Booking App',
+    summary: 'An app where employers book masons, plumbers, electricians, carpenters and iron benders, and artisans set prices and respond to job requests. It includes dark mode.',
+    image: 'images/fixmate-cover.jpg',
+    gallery: [
+      { src: 'images/fixmate-1-sign-in.webp', caption: 'Sign in' },
+      { src: 'images/fixmate-1b-choose-role.webp', caption: 'Choose a role: employer or one of the five trades' },
+      { src: 'images/fixmate-2-home.webp', caption: 'Home: choose a trade or browse top-rated artisans' },
+      { src: 'images/fixmate-3-results.webp', caption: 'All artisans, sorted by nearest, top rated or price' },
+      { src: 'images/fixmate-4-profile.webp', caption: 'Artisan profile with services, prices and reviews' },
+      { src: 'images/fixmate-5-confirmed.webp', caption: 'Booking confirmation' },
+      { src: 'images/fixmate-6-bookings.webp', caption: 'My bookings with status' },
+      { src: 'images/fixmate-7-artisan-home.webp', caption: 'Artisan home: new job requests to accept or decline' },
+      { src: 'images/fixmate-8-dark-home.webp', caption: 'Dark mode' }
+    ],
+    story: 'A concept mobile app for finding and booking trusted artisans, with separate screens for employers and for artisans.',
+    sections: [
+      { label: 'Problem', text: 'People need an easy way to find, compare and book trusted artisans.' },
+      { label: 'My role', text: 'UI design and prototyping in Figma.' },
+      { label: 'Solution', text: 'An app where employers book masons, plumbers, electricians, carpenters and iron benders, and artisans set prices and respond to job requests. It includes dark mode.' }
+    ],
+    facts: [
+      { label: 'Type', value: 'Concept project' },
+      { label: 'Tools', value: 'Figma' }
+    ],
+    live: { label: 'View live prototype', href: 'https://www.figma.com/proto/Te4xL4O9ScLuSnIpOk5JKd/FixMate---Artisan-Booking-App?node-id=5-2&p=f&t=QoFshd6xfOKv1Cxh-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=5%3A2&show-proto-sidebar=1' }
+  },
+  {
+    featured: true,
+    reverse: true,
+    fit: true,
+    thumbBg: '#111926',
+    tag: 'UI/UX concept project',
+    title: 'SkillBridge: Mentorship Platform',
+    summary: 'A mentorship platform that connects students and early-career professionals with experienced mentors through structured sessions and personalised roadmaps. Designed for web and mobile.',
+    image: 'images/sb-cover.jpg',
+    galleries: [
+      { label: 'Website', layout: 'web', items: [
+          { src: 'images/sb-w-1-landing.jpg', caption: 'Landing page' },
+          { src: 'images/sb-w-2-explore.jpg', caption: 'Explore mentors, with filters' },
+          { src: 'images/sb-w-3-profile.jpg', caption: 'Mentor profile and booking panel' },
+          { src: 'images/sb-w-4-booking.jpg', caption: 'Booking, step 3 of 5: choose a time' },
+          { src: 'images/sb-w-5-confirmed.jpg', caption: 'Session confirmed' }
+      ] },
+      { label: 'Mobile app', layout: 'phones', items: [
+          { src: 'images/sb-m-1-landing.jpg', caption: 'Landing page' },
+          { src: 'images/sb-m-2-home.jpg', caption: 'Mentee home: roadmap progress and next session' },
+          { src: 'images/sb-m-3-explore.jpg', caption: 'Explore mentors' },
+          { src: 'images/sb-m-4-profile.jpg', caption: 'Mentor profile' },
+          { src: 'images/sb-m-5-booking.jpg', caption: 'Book a session: date and time' },
+          { src: 'images/sb-m-6-roadmap.jpg', caption: 'Learning roadmap with milestones' },
+          { src: 'images/sb-m-7-confirmed.jpg', caption: 'Session confirmed' }
+      ] }
+    ],
+    story: 'Mentorship that measures progress. A concept for connecting people with mentors and tracking their growth through roadmaps and milestones. All people and data shown are fictional.',
+    sections: [
+      { label: 'What I designed', text: 'Four experiences: the public website, the mentee app, the mentor app and the mobile app, plus a design system built with variables, text styles and variant components.' },
+      { label: 'Prototype flow', text: 'Landing, Explore, Profile, Booking, Dashboard, Roadmap.' }
+    ],
+    facts: [
+      { label: 'Type', value: 'Concept project' },
+      { label: 'Role', value: 'UI/UX design' },
+      { label: 'Platforms', value: 'Web and mobile' },
+      { label: 'Tools', value: 'Figma' }
+    ]
+  },
+  {
+    featured: true,
+    phones: true,
+    fit: true,
+    thumbBg: '#DDEBE3',
+    tag: 'UI/UX concept project',
+    title: 'FlowPocket: Budgeting for Irregular Income',
+    summary: 'A budgeting app for people whose income arrives in different amounts at different times, with a safe-to-spend estimate, protected commitments, budgets and savings goals.',
+    image: 'images/fp-cover.jpg',
+    gallery: [
+      { src: 'images/fp-1-onboarding.jpg', caption: 'Welcome: track irregular income' },
+      { src: 'images/fp-2-home.jpg', caption: 'Home: recorded balance and safe-to-spend' },
+      { src: 'images/fp-3-planner.jpg', caption: 'Variable Income Planner: protect essentials first' },
+      { src: 'images/fp-4-activity.jpg', caption: 'Activity: income and expenses' },
+      { src: 'images/fp-5-budgets.jpg', caption: 'Budgets with on-track, near-limit and exceeded states' },
+      { src: 'images/fp-6-goals.jpg', caption: 'Savings goals' },
+      { src: 'images/fp-7-profile.jpg', caption: 'Profile and preferences' }
+    ],
+    story: 'A calmer way to budget when your income arrives in different amounts and at different times. All people and figures shown are fictional.',
+    sections: [
+      { label: 'Problem', text: 'Most budgeting tools assume a fixed salary, but freelance, business and shift income does not arrive that way.' },
+      { label: 'Solution', text: 'Log income as it arrives, set aside rent, power and other essentials first, and see an estimated safe-to-spend amount. Budgets and savings goals are tracked from manual records.' }
+    ],
+    facts: [
+      { label: 'Type', value: 'Concept project' },
+      { label: 'Role', value: 'UI/UX design' },
+      { label: 'Platform', value: 'Mobile app' },
+      { label: 'Tools', value: 'Figma' }
+    ]
+  }
+];
+
+(function () {
+  var root = document.documentElement;
+  var $ = function (s, c) { return (c || document).querySelector(s); };
+
+  /* Image slots: show the placeholder text until the image actually loads. */
+  function bindImage(img, holder) {
+    function ok() { holder.classList.add('has-img'); }
+    function bad() { img.remove(); }
+    if (img.complete && img.naturalWidth) ok();
+    img.addEventListener('load', ok);
+    img.addEventListener('error', bad);
+  }
+  bindImage($('.portrait img'), $('.portrait'));
+
+  /* Work cards */
+  var grid = $('#work-grid');
+  PROJECTS.forEach(function (p, i) {
+    var card = document.createElement('article');
+    card.className = 'card' + (p.featured ? ' featured' : '') + (p.reverse ? ' reverse' : '');
+    card.innerHTML =
+      '<div class="thumb"><span class="slot-label">Project image</span></div>' +
+      '<div class="card-body">' +
+        '<span class="tag"></span><h3></h3><p></p>' +
+        '<div class="card-actions"><button class="card-link" type="button">Open case study</button></div>' +
+      '</div>';
+    $('.tag', card).textContent = p.tag;
+    $('h3', card).textContent = p.title;
+    $('.card-body p', card).textContent = p.summary;
+    $('.card-link', card).setAttribute('aria-label', 'Open case study: ' + p.title);
+    $('.card-link', card).addEventListener('click', function () { openCase(i); });
+    if (p.live) {
+      var ext = document.createElement('a');
+      ext.className = 'btn btn-outline btn-sm'; ext.href = p.live.href; ext.target = '_blank'; ext.rel = 'noopener';
+      ext.textContent = p.live.label; ext.setAttribute('aria-label', p.live.label + ' for ' + p.title + ' (opens in a new tab)');
+      $('.card-actions', card).appendChild(ext);
+    }
+    if (p.image) {
+      var img = new Image(); img.alt = p.title; img.loading = 'lazy';
+      var thumb = $('.thumb', card);
+      if (p.fit) thumb.classList.add('fit');
+      if (p.thumbBg) thumb.style.background = p.thumbBg;
+      img.addEventListener('load', function () { thumb.classList.add('has-img'); });
+      img.addEventListener('error', function () { img.remove(); });
+      thumb.appendChild(img); img.src = p.image;
+    }
+    grid.appendChild(card);
+  });
+
+  /* Case-study dialog */
+  var dlg = $('#case');
+  function makeFig(item, p, o) {
+    var src = item && (item.src || item), cap = item && item.caption;
+    var fig = document.createElement('figure');
+    if (item && item.wide) fig.className = 'wide';
+    var t = document.createElement('div'); t.className = 'thumb' + (o.fit ? ' fit' : '') + (o.phones ? ' phone' : '');
+    t.innerHTML = '<span class="slot-label">Project image</span>';
+    if (src) {
+      var im = new Image(); im.alt = cap ? p.title + ': ' + cap : p.title + ' preview'; im.loading = 'lazy';
+      im.addEventListener('load', function () { t.classList.add('has-img'); });
+      im.addEventListener('error', function () { im.remove(); });
+      t.appendChild(im); im.src = src;
+    }
+    if (o.bg) t.style.background = o.bg;
+    fig.appendChild(t);
+    if (cap) { var fc = document.createElement('figcaption'); fc.textContent = cap; fig.appendChild(fc); }
+    return fig;
+  }
+  function openCase(i) {
+    var p = PROJECTS[i];
+    $('#case-tag').textContent = p.tag;
+    $('#case-title').textContent = p.title;
+    $('#case-summary').textContent = p.story || p.summary;
+    var gal = $('#case-gallery'); gal.innerHTML = '';
+    if (p.galleries) {
+      gal.className = 'dlg-galleries';
+      p.galleries.forEach(function (g) {
+        var wrap = document.createElement('div');
+        var h = document.createElement('h4'); h.className = 'dlg-group-title'; h.textContent = g.label; wrap.appendChild(h);
+        var box = document.createElement('div'); box.className = 'dlg-gallery ' + g.layout;
+        g.items.forEach(function (it) { box.appendChild(makeFig(it, p, { phones: g.layout === 'phones' })); });
+        wrap.appendChild(box); gal.appendChild(wrap);
+      });
+    } else {
+      gal.className = 'dlg-gallery' + (p.phones ? ' phones' : '') + (p.photos ? ' photos' : '');
+      (p.gallery && p.gallery.length ? p.gallery : [null]).forEach(function (item) {
+        gal.appendChild(makeFig(item, p, { phones: p.phones, fit: p.fit, bg: p.thumbBg && !p.phones ? p.thumbBg : null }));
+      });
+    }
+    var secs = $('#case-sections'); secs.innerHTML = '';
+    (p.sections || []).forEach(function (sec) {
+      var d = document.createElement('div'); d.innerHTML = '<h4></h4><p></p>';
+      $('h4', d).textContent = sec.label; $('p', d).textContent = sec.text; secs.appendChild(d);
+    });
+    var facts = $('#case-facts'); facts.innerHTML = '';
+    (p.facts || []).forEach(function (f) {
+      var d = document.createElement('div');
+      d.innerHTML = '<h4></h4><p></p>';
+      $('h4', d).textContent = f.label; $('p', d).textContent = f.value;
+      facts.appendChild(d);
+    });
+    var lv = $('#case-live');
+    if (p.live) { lv.hidden = false; lv.href = p.live.href; lv.textContent = p.live.label + ' (opens in a new tab)'; } else { lv.hidden = true; }
+    var dl = $('#case-dl');
+    if (p.download) { dl.hidden = false; dl.href = p.download.href; dl.textContent = p.download.label; } else { dl.hidden = true; }
+    dlg.showModal();
+  }
+  $('#case-close').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+
+  /* Theme toggle */
+  var toggle = $('#theme-toggle');
+  var meta = document.querySelector('meta[name="theme-color"]');
+  function paint() {
+    var dark = root.getAttribute('data-theme') === 'dark';
+    toggle.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+    if (meta) meta.setAttribute('content', dark ? '#111315' : '#F5F2EC');
+  }
+  toggle.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    paint();
+  });
+  paint();
+
+  /* Mobile menu */
+  var menuBtn = $('#menu-btn'), links = $('#nav-links');
+  function setMenu(open) {
+    links.classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', open);
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  }
+  menuBtn.addEventListener('click', function () { setMenu(!links.classList.contains('open')); });
+  links.addEventListener('click', function (e) { if (e.target.tagName === 'A') setMenu(false); });
+
+  /* Highlight the current section in the nav */
+  var navLinks = [].slice.call(document.querySelectorAll('.nav-links a'));
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) navLinks.forEach(function (a) {
+          a.setAttribute('aria-current', a.getAttribute('href') === '#' + en.target.id ? 'true' : 'false');
+        });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    ['work', 'skills', 'experience', 'certificates', 'about'].forEach(function (id) { io.observe(document.getElementById(id)); });
+  }
+
+  /* Copy email */
+  var toast = $('#toast'), tt;
+  $('#copy-email').addEventListener('click', function () {
+    var email = 'qamardeenumar@gmail.com';
+    var done = function () {
+      toast.textContent = 'Email copied'; toast.classList.add('show');
+      clearTimeout(tt); tt = setTimeout(function () { toast.classList.remove('show'); }, 1800);
+    };
+    if (navigator.clipboard) navigator.clipboard.writeText(email).then(done);
+    else { var ta = document.createElement('textarea'); ta.value = email; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); done(); }
+  });
+
+  $('#year').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
